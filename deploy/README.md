@@ -50,8 +50,8 @@ This does the first `contents:sync`. Until the photos arrive, `update` refuses t
 
 When the Pi is down (a power cut, the tunnel or the app stopped), Cloudflare shows its own error page (1033 for the tunnel). `deploy/maintenance/worker.js` is a Worker that passes requests on to the Pi and shows a maintenance page (503 with `Retry-After`) when they can't reach it. Variants already in Cloudflare's cache keep being served without it. Set it up once in the Cloudflare dashboard; nothing deploys it automatically, so paste it again after changing the file:
 
-1. Workers & Pages → Create → Start with Hello World → Deploy, then Edit code: replace the code with `deploy/maintenance/worker.js` and Deploy.
-2. The domain → Workers Routes → Add route: `<domain>/*`, Worker: the one above. A route, not a Custom Domain, which would make the Worker the origin and bypass the tunnel.
+1. Workers & Pages → Create → Start with Hello World, named `blog-maintenance` → Deploy, then Edit code: replace the code with `deploy/maintenance/worker.js` and Deploy. Under Domains, turn off its `workers.dev` URL: there it has no origin to pass requests on to.
+2. The domain → Workers Routes → Add route: `<domain>/*`, Worker: the one above, Request limit failure mode: Fail open, so past the free plan's daily requests the site goes on without the Worker instead of failing. A route, not a Custom Domain, which would make the Worker the origin and bypass the tunnel.
 3. Add a second route `<domain>/rails/active_storage/*` with Worker: None, so the variants (and Cloudflare's cache of them) skip the Worker and don't count against its free daily requests.
 
 To check it, stop the tunnel on the Pi and open the site, then start it again:
