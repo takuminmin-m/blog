@@ -294,7 +294,7 @@ GEM
       rbs (>= 4.0.0)
       tsort
     redcarpet (3.6.1)
-    regexp_parser (2.14.0)
+    regexp_parser (2.14.1)
     reline (0.8.0)
       io-console (~> 0.9)
     reverse_markdown (3.1.0)
@@ -336,7 +336,7 @@ GEM
     ruby-vips (2.3.0)
       ffi (~> 1.12)
       logger
-    rubyzip (3.10.1)
+    rubyzip (3.10.2)
     sass-embedded (1.109.0-aarch64-linux-gnu)
       google-protobuf (~> 4.31)
     sass-embedded (1.109.0-aarch64-linux-musl)
